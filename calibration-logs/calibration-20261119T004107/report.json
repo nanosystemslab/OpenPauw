@@ -1,0 +1,24 @@
+{
+  "timestamp": "2026-11-19T00:41:07.217464+00:00",
+  "expected_rs": 13.73,
+  "tolerance": 0.02,
+  "current_A": 0.0001,
+  "runs_requested": 10,
+  "firmware_version": "OpenPauw Firmware v2.0.0",
+  "checks": [
+    {
+      "name": "board_ping",
+      "passed": true,
+      "detail": "PONG"
+    },
+    {
+      "name": "board_cfgtest",
+      "passed": false,
+      "detail": "cfgtest FAILED"
+    }
+  ],
+  "runs": [],
+  "mean_rs": null,
+  "cv_rs": null,
+  "passed": false
+}

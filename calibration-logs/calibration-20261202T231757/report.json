@@ -1,0 +1,193 @@
+{
+  "timestamp": "2026-12-02T23:17:57.843540+00:00",
+  "expected_rs": 13.73,
+  "tolerance": 0.02,
+  "current_A": 0.0001,
+  "runs_requested": 10,
+  "firmware_version": "OpenPauw Firmware v2.0.0",
+  "checks": [
+    {
+      "name": "board_ping",
+      "passed": true,
+      "detail": "PONG"
+    },
+    {
+      "name": "board_cfgtest",
+      "passed": true,
+      "detail": "all configurations pass"
+    },
+    {
+      "name": "accuracy",
+      "passed": false,
+      "detail": "error 79.57% (limit 2.0%)"
+    },
+    {
+      "name": "reciprocity",
+      "passed": false,
+      "detail": "horizontal 14.20%, vertical 1.22% (limit 2%)"
+    },
+    {
+      "name": "current_readback",
+      "passed": true,
+      "detail": "error 0.00% (limit 1%)"
+    },
+    {
+      "name": "repeatability",
+      "passed": false,
+      "detail": "CV 1.037% over 10 runs (limit 1%)"
+    },
+    {
+      "name": "current_linearity",
+      "passed": false,
+      "detail": "Rs spread 92.44% across 4 currents (limit 2.0%)"
+    }
+  ],
+  "runs": [
+    {
+      "current_A": 0.0001,
+      "actual_current_A": 0.00010000400653,
+      "voltages_V": {
+        "1": -5.3723313613e-05,
+        "2": -6.1932951212e-05,
+        "3": -6.2884239014e-05,
+        "4": -6.2123719545e-05
+      },
+      "sheet_resistance_ohm_sq": 2.726942334073594
+    },
+    {
+      "current_A": 0.0001,
+      "actual_current_A": 0.00010000397742,
+      "voltages_V": {
+        "1": -6.2643855927e-05,
+        "2": -6.2016224547e-05,
+        "3": -6.2745610194e-05,
+        "4": -6.2035956944e-05
+      },
+      "sheet_resistance_ohm_sq": 2.8263984533708326
+    },
+    {
+      "current_A": 0.0001,
+      "actual_current_A": 0.00010000395559,
+      "voltages_V": {
+        "1": -6.2582948885e-05,
+        "2": -6.2161750975e-05,
+        "3": -6.2809049268e-05,
+        "4": -6.1779981479e-05
+      },
+      "sheet_resistance_ohm_sq": 2.825175656540615
+    },
+    {
+      "current_A": 0.0001,
+      "actual_current_A": 0.00010000406473,
+      "voltages_V": {
+        "1": -6.2578626967e-05,
+        "2": -6.2049963162e-05,
+        "3": -6.2601218815e-05,
+        "4": -6.1878898123e-05
+      },
+      "sheet_resistance_ohm_sq": 2.8226259372314426
+    },
+    {
+      "current_A": 0.0001,
+      "actual_current_A": 0.00010000399197,
+      "voltages_V": {
+        "1": -6.2546001573e-05,
+        "2": -6.1833590735e-05,
+        "3": -6.2415936554e-05,
+        "4": -6.1922597524e-05
+      },
+      "sheet_resistance_ohm_sq": 2.8182003064546124
+    },
+    {
+      "current_A": 0.0001,
+      "actual_current_A": 0.00010000397742,
+      "voltages_V": {
+        "1": -6.2363600591e-05,
+        "2": -6.1929582444e-05,
+        "3": -6.2384722696e-05,
+        "4": -6.1836261011e-05
+      },
+      "sheet_resistance_ohm_sq": 2.815889260052095
+    },
+    {
+      "current_A": 0.0001,
+      "actual_current_A": 0.00010000389011,
+      "voltages_V": {
+        "1": -6.2301274738e-05,
+        "2": -6.1574704887e-05,
+        "3": -6.2477920437e-05,
+        "4": -6.1765444116e-05
+      },
+      "sheet_resistance_ohm_sq": 2.8114155649216754
+    },
+    {
+      "current_A": 0.0001,
+      "actual_current_A": 0.00010000389739,
+      "voltages_V": {
+        "1": -6.2165512645e-05,
+        "2": -6.1471393565e-05,
+        "3": -6.2144208641e-05,
+        "4": -6.1536375142e-05
+      },
+      "sheet_resistance_ohm_sq": 2.802329835052548
+    },
+    {
+      "current_A": 0.0001,
+      "actual_current_A": 0.00010000392649,
+      "voltages_V": {
+        "1": -6.2122977397e-05,
+        "2": -6.1614067818e-05,
+        "3": -6.2072060246e-05,
+        "4": -6.1385020672e-05
+      },
+      "sheet_resistance_ohm_sq": 2.8009320114475327
+    },
+    {
+      "current_A": 0.0001,
+      "actual_current_A": 0.00010000392649,
+      "voltages_V": {
+        "1": -6.2115839683e-05,
+        "2": -6.176099123e-05,
+        "3": -6.2110128056e-05,
+        "4": -6.1613958678e-05
+      },
+      "sheet_resistance_ohm_sq": 2.805541325557751
+    },
+    {
+      "current_A": 1e-05,
+      "actual_current_A": 1.0000403563e-05,
+      "voltages_V": {
+        "1": -2.1592750272e-06,
+        "2": -1.5061996237e-06,
+        "3": -2.2412423277e-06,
+        "4": -1.4072611521e-06
+      },
+      "sheet_resistance_ohm_sq": 0.8287395739445111
+    },
+    {
+      "current_A": 5e-05,
+      "actual_current_A": 5.0001337513e-05,
+      "voltages_V": {
+        "1": -2.8410198865e-05,
+        "2": -2.8213704354e-05,
+        "3": -2.8854017728e-05,
+        "4": -2.8251866752e-05
+      },
+      "sheet_resistance_ohm_sq": 2.5773217835270814
+    },
+    {
+      "current_A": 0.0005,
+      "actual_current_A": 0.00050001073396,
+      "voltages_V": {
+        "1": -0.00023131340276,
+        "2": -0.00028512097197,
+        "3": -0.00023312118719,
+        "4": -0.00028411310632
+      },
+      "sheet_resistance_ohm_sq": 2.342479335893287
+    }
+  ],
+  "mean_rs": 2.8055450684702694,
+  "cv_rs": 0.010373893030267362,
+  "passed": false
+}
