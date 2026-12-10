@@ -91,6 +91,7 @@ def cmd_calibrate(args: argparse.Namespace) -> None:
                 voltage_limit=args.limit,
                 settle_time=args.settle,
                 progress=print,
+                skip_cfgtest=args.skip_cfgtest,
             )
     print()
     print(format_report(report))
@@ -152,6 +153,7 @@ def main() -> None:
     p_cal.add_argument("--limit", type=float, default=2.0, help="Voltage compliance limit in volts (default 2.0)")
     p_cal.add_argument("--nplc", type=float, default=10, help="NPLC for the SMU voltage measurement")
     p_cal.add_argument("--settle", type=float, default=0.3, help="Settle time in seconds between config switches (default 0.3)")
+    p_cal.add_argument("--skip-cfgtest", action="store_true", help="Skip the cfgtest loopback check (it needs the J11 jumper harness, which must be removed before measuring)")
     p_cal.add_argument("--output-dir", default="calibration-logs", help="Directory for calibration reports (default calibration-logs)")
 
     p_gui = sub.add_parser("gui", help="Start the browser GUI")

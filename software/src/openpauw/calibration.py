@@ -37,6 +37,7 @@ class CheckResult:
     name: str
     passed: bool
     detail: str
+    skipped: bool = False
 
 
 @dataclass
@@ -106,6 +107,7 @@ def run_calibration(
     voltage_limit: float = 2.0,
     settle_time: float = 0.3,
     progress: ProgressFn = lambda msg: None,
+    skip_cfgtest: bool = False,
 ) -> CalibrationReport:
     """Run the full calibration procedure against a known sample.
 
@@ -123,6 +125,11 @@ def run_calibration(
         voltage_limit: SMU voltage compliance limit in volts.
         settle_time: Settle time after each config switch in seconds.
         progress: Callback invoked with human-readable progress lines.
+        skip_cfgtest: Skip the CFGTEST loopback check. CFGTEST needs the
+            J11 -> J6/J9 jumper harness, which must be removed before a
+            measurement, so it cannot pass with a sample connected. Run
+            ``openpauw swtest`` with the harness first, remove it, then
+            calibrate with this set.
 
     Returns:
         CalibrationReport with per-check pass/fail results.
@@ -148,17 +155,33 @@ def run_calibration(
     report.firmware_version = board.version()
     progress(f"Firmware: {report.firmware_version}")
 
-    cfg_ok = board.cfgtest()
-    report.checks.append(
-        CheckResult(
-            "board_cfgtest",
-            cfg_ok,
-            "all configurations pass" if cfg_ok else "cfgtest FAILED",
+    if skip_cfgtest:
+        progress("Skipping cfgtest (run swtest with the jumper harness first).")
+        report.checks.append(
+            CheckResult(
+                "board_cfgtest",
+                True,
+                "skipped by operator -- verify with swtest + jumper harness",
+                skipped=True,
+            )
         )
-    )
-    if not cfg_ok:
-        progress("cfgtest failed -- aborting before sourcing current.")
-        return report
+    else:
+        cfg_ok = board.cfgtest()
+        report.checks.append(
+            CheckResult(
+                "board_cfgtest",
+                cfg_ok,
+                "all configurations pass" if cfg_ok else "cfgtest FAILED",
+            )
+        )
+        if not cfg_ok:
+            progress(
+                "cfgtest failed -- aborting before sourcing current. "
+                "cfgtest needs the J11 jumper harness; if the switch matrix "
+                "was already verified with swtest, remove the jumpers and "
+                "re-run with --skip-cfgtest."
+            )
+            return report
 
     # ── 2-5. Measurement checks ─────────────────────────────────────
     m = VdpMeasurement(board, smu, current=current, settle_time=settle_time)
@@ -312,7 +335,7 @@ def format_report(report: CalibrationReport) -> str:
         lines.append(f"  measured:   {report.mean_rs:.4f} ohm/sq (mean)")
     lines.append("")
     for check in report.checks:
-        status = "PASS" if check.passed else "FAIL"
+        status = "SKIP" if check.skipped else ("PASS" if check.passed else "FAIL")
         lines.append(f"  [{status}] {check.name}: {check.detail}")
     lines.append("")
     lines.append(

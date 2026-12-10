@@ -93,6 +93,18 @@ class TestFailingCalibration:
         assert not report.passed
         smu.output_on.assert_not_called()
 
+    def test_skip_cfgtest_does_not_call_board(self, board, smu):
+        board.cfgtest.return_value = False
+        report = run_calibration(
+            board, smu, expected_rs=GOOD_RS, runs=2, settle_time=0,
+            skip_cfgtest=True,
+        )
+        board.cfgtest.assert_not_called()
+        assert report.passed
+        check = next(c for c in report.checks if c.name == "board_cfgtest")
+        assert check.skipped
+        assert "[SKIP] board_cfgtest" in format_report(report)
+
     def test_current_readback_failure(self, board, smu):
         smu.query.return_value = "1.05e-04"  # 5% off programmed 100 uA
         report = run_calibration(
