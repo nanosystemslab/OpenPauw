@@ -1,0 +1,134 @@
+{
+  "timestamp": "2026-12-10T21:59:20.697389+00:00",
+  "expected_rs": 113.3,
+  "tolerance": 0.02,
+  "current_A": 0.001,
+  "runs_requested": 5,
+  "firmware_version": "OpenPauw Firmware v2.0.0",
+  "checks": [
+    {
+      "name": "board_ping",
+      "passed": true,
+      "detail": "PONG",
+      "skipped": false
+    },
+    {
+      "name": "board_cfgtest",
+      "passed": true,
+      "detail": "skipped by operator -- verify with swtest + jumper harness",
+      "skipped": true
+    },
+    {
+      "name": "accuracy",
+      "passed": true,
+      "detail": "error 0.49% (limit 2.0%)",
+      "skipped": false
+    },
+    {
+      "name": "reciprocity",
+      "passed": true,
+      "detail": "horizontal 0.02%, vertical 0.01% (limit 2%)",
+      "skipped": false
+    },
+    {
+      "name": "current_readback",
+      "passed": true,
+      "detail": "error 0.00% (limit 1%)",
+      "skipped": false
+    },
+    {
+      "name": "repeatability",
+      "passed": true,
+      "detail": "CV 0.003% over 5 runs (limit 1%)",
+      "skipped": false
+    },
+    {
+      "name": "current_linearity",
+      "passed": true,
+      "detail": "Rs spread 0.07% across 3 currents (limit 2.0%)",
+      "skipped": false
+    }
+  ],
+  "runs": [
+    {
+      "current_A": 0.001,
+      "actual_current_A": 0.0010000464972,
+      "voltages_V": {
+        "1": -0.024872174487,
+        "2": -0.024876141921,
+        "3": -0.024876207113,
+        "4": -0.024878384545
+      },
+      "sheet_resistance_ohm_sq": 112.7457536285585
+    },
+    {
+      "current_A": 0.001,
+      "actual_current_A": 0.0010000462644,
+      "voltages_V": {
+        "1": -0.024870026857,
+        "2": -0.024878110737,
+        "3": -0.024876039475,
+        "4": -0.024878539145
+      },
+      "sheet_resistance_ohm_sq": 112.74553624296902
+    },
+    {
+      "current_A": 0.001,
+      "actual_current_A": 0.0010000462644,
+      "voltages_V": {
+        "1": -0.024876121432,
+        "2": -0.024878304452,
+        "3": -0.024876445532,
+        "4": -0.024878235534
+      },
+      "sheet_resistance_ohm_sq": 112.75277752224984
+    },
+    {
+      "current_A": 0.001,
+      "actual_current_A": 0.00100004673,
+      "voltages_V": {
+        "1": -0.024875424802,
+        "2": -0.024878071621,
+        "3": -0.024876270443,
+        "4": -0.024878628552
+      },
+      "sheet_resistance_ohm_sq": 112.75197129243075
+    },
+    {
+      "current_A": 0.001,
+      "actual_current_A": 0.0010000464972,
+      "voltages_V": {
+        "1": -0.024875657633,
+        "2": -0.024878306314,
+        "3": -0.024876646698,
+        "4": -0.024878175929
+      },
+      "sheet_resistance_ohm_sq": 112.75241450739665
+    },
+    {
+      "current_A": 0.00025,
+      "actual_current_A": 0.00025000446476,
+      "voltages_V": {
+        "1": -0.0062141488306,
+        "2": -0.0062155900523,
+        "3": -0.0062138685025,
+        "4": -0.0062158075161
+      },
+      "sheet_resistance_ohm_sq": 112.67182124870362
+    },
+    {
+      "current_A": 0.0005,
+      "actual_current_A": 0.00050000683405,
+      "voltages_V": {
+        "1": -0.012432172894,
+        "2": -0.012434114702,
+        "3": -0.012432547286,
+        "4": -0.012434147298
+      },
+      "sheet_resistance_ohm_sq": 112.70389308341704
+    }
+  ],
+  "mean_rs": 112.74969063872095,
+  "cv_rs": 3.286059355953908e-05,
+  "passed": true
+}
